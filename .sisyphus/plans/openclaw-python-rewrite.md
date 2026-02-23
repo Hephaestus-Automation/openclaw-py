@@ -229,7 +229,7 @@ Max Concurrent: 7 (Waves 1 & 4)
 
 ### Wave 1: Foundation (7 tasks, ALL parallel)
 
-- [ ] 1. Project Scaffolding + pyproject.toml
+- [x] 1. Project Scaffolding + pyproject.toml
 
   **What to do**:
   - Create project structure following OpenClaw TypeScript layout
@@ -278,7 +278,7 @@ Max Concurrent: 7 (Waves 1 & 4)
   - Message: `feat(foundation): project scaffolding`
   - Files: pyproject.toml, src/openclaw/__init__.py, .gitignore
 
-- [ ] 2. infra/ 基础设施模块
+ [x] 2. infra/ 基础设施模块
 
   **What to do**:
   - Create `src/openclaw/infra/__init__.py`
@@ -324,7 +324,7 @@ Max Concurrent: 7 (Waves 1 & 4)
 
   **Commit**: NO (groups with Wave 1)
 
-- [ ] 3. config/ Pydantic配置系统
+ [x] 3. config/ Pydantic配置系统
 
   **What to do**:
   - Create `src/openclaw/config/__init__.py`
@@ -370,7 +370,7 @@ Max Concurrent: 7 (Waves 1 & 4)
 
   **Commit**: NO (groups with Wave 1)
 
-- [ ] 4. logging/ 结构化日志
+ [x] 4. logging/ 结构化日志
 
   **What to do**:
   - Create `src/openclaw/logging/__init__.py`
@@ -414,7 +414,7 @@ Max Concurrent: 7 (Waves 1 & 4)
 
   **Commit**: NO (groups with Wave 1)
 
-- [ ] 5. Type Definitions + Constants
+ [x] 5. Type Definitions + Constants
 
   **What to do**:
   - Create `src/openclaw/types/__init__.py`
@@ -456,7 +456,7 @@ Max Concurrent: 7 (Waves 1 & 4)
 
   **Commit**: NO (groups with Wave 1)
 
-- [ ] 6. Test Infrastructure Setup
+ [x] 6. Test Infrastructure Setup
 
   **What to do**:
   - Create `tests/conftest.py`: shared fixtures
@@ -501,7 +501,7 @@ Max Concurrent: 7 (Waves 1 & 4)
 
   **Commit**: NO (groups with Wave 1)
 
-- [ ] 7. CLI Skeleton (Typer)
+ [x] 7. CLI Skeleton (Typer)
 
   **What to do**:
   - Create `src/openclaw/cli/__init__.py`
