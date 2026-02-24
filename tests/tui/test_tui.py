@@ -452,17 +452,19 @@ class TestTUIApp:
 
         # Ctrl+Q should stop the app
         result = app._handle_global_input("\x11")  # Ctrl+Q
-        assert result is True
+        assert result == {"consume": True}
 
     @patch("openclaw.tui.ProcessTerminal")
     @patch("openclaw.tui.TUI")
     def test_handle_global_input_unhandled(self, mock_tui_class, mock_terminal_class):
-        """Test unhandled global input."""
+        """Test non-shortcut input is passed to focused widget."""
         mock_terminal = MagicMock()
         mock_tui = MagicMock()
-        mock_terminal_class.return_value = mock_terminal
+        mock_tui_class.return_value = mock_terminal
         mock_tui_class.return_value = mock_tui
 
         app = TUIApp()
-        result = app._handle_global_input("x")
-        assert result is False
+        # Non-shortcut input should be passed to focused widget
+        # Returns None to let TUI handle rendering
+        result = app._handle_global_input("a")  # Regular character
+        assert result is None

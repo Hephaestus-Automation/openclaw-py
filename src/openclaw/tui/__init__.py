@@ -58,9 +58,9 @@ class TUIApp:
         self.on_message = on_message
         self.on_channel_switch = on_channel_switch
 
-        # Terminal and TUI
+        # Terminal and TUI - enable hardware cursor for input
         self._terminal = ProcessTerminal()
-        self._tui = TUI(self._terminal, show_hardware_cursor=False)
+        self._tui = TUI(self._terminal, show_hardware_cursor=True)
 
         # State
         self._current_channel: str | None = None
@@ -73,9 +73,6 @@ class TUIApp:
         self._chat_input: ChatInputWidget | None = None
         self._main_container: Box | None = None
         self._sidebar_container: Box | None = None
-
-        # Focus state
-        self._focus_input = True
 
         self._setup_ui()
 
@@ -120,18 +117,41 @@ class TUIApp:
         # Add spacer to fill remaining space
         self._tui.add_child(Spacer())
 
-        # Set up global key handlers via TUI input listener
+        # Set focus to input widget - this is crucial for input to work!
+        self._tui.set_focus(self._chat_input)
+
+        # Set up global key handlers for shortcuts only
         self._tui.add_input_listener(self._handle_global_input)
 
-    def _handle_global_input(self, data: str) -> bool:
+    def _force_render(self) -> None:
+        """Force a full re-render after input."""
+        # Force full render by clearing previous lines
+        # Note: pi-mono-tui 0.1.2+ now resets _render_requested in _do_render
+        self._tui._previous_lines = []
+        self._tui.request_render()
+
+    def _handle_global_input(self, data: str) -> dict | None:
         """Handle global keyboard shortcuts.
+
+        Only intercepts Ctrl+Q/C to quit and Ctrl+N/P for channel navigation.
+        All other input passes through to the focused widget.
 
         Args:
             data: Input data from terminal
 
         Returns:
-            True if input was handled, False otherwise
+            Dict if input was handled, None to pass through to focused widget
         """
+        # Ctrl+Q - Quit
+        if matches_key(data, Key.ctrl("q")):
+            self.stop()
+            return {"consume": True}
+
+        # Ctrl+C - Quit
+        if matches_key(data, Key.ctrl("c")):
+            self.stop()
+            return {"consume": True}
+
         # Ctrl+N - Next channel
         if matches_key(data, Key.ctrl("n")):
             if self._channel_list:
@@ -139,7 +159,7 @@ class TUIApp:
                 selected = self._channel_list.get_selected()
                 if selected:
                     self._on_channel_selected(selected)
-            return True
+            return {"consume": True}
 
         # Ctrl+P - Previous channel
         if matches_key(data, Key.ctrl("p")):
@@ -148,19 +168,10 @@ class TUIApp:
                 selected = self._channel_list.get_selected()
                 if selected:
                     self._on_channel_selected(selected)
-            return True
+            return {"consume": True}
 
-        # Ctrl+Q - Quit
-        if matches_key(data, Key.ctrl("q")):
-            self.stop()
-            return True
-
-        # Ctrl+C - Quit
-        if matches_key(data, Key.ctrl("c")):
-            self.stop()
-            return True
-
-        return False
+        # Pass through to focused widget - TUI will handle calling handle_input and request_render
+        return None
 
     def _on_channel_selected(self, channel: str) -> None:
         """Handle channel selection.

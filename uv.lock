@@ -426,10 +426,10 @@ dev = [
 requires-dist = [
     { name = "apscheduler", specifier = ">=3.10" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0" },
-    { name = "pi-mono-agent", specifier = ">=0.1.0" },
-    { name = "pi-mono-ai", specifier = ">=0.1.0" },
-    { name = "pi-mono-coding", specifier = ">=0.1.0" },
-    { name = "pi-mono-tui", specifier = ">=0.1.0" },
+    { name = "pi-mono-agent", specifier = ">=0.1.1" },
+    { name = "pi-mono-ai", specifier = ">=0.1.1" },
+    { name = "pi-mono-coding", specifier = ">=0.1.1" },
+    { name = "pi-mono-tui", specifier = ">=0.1.2" },
     { name = "playwright", specifier = ">=1.40" },
     { name = "pydantic", specifier = ">=2.0" },
     { name = "pydantic-settings", specifier = ">=2.0" },
@@ -464,55 +464,55 @@ wheels = [
 
 [[package]]
 name = "pi-mono-agent"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
     { name = "pi-mono-ai" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ec/b1/b4dccd14fd32d448f3761751d22d92fa721ad86f687fb8e80b39ba52c92e/pi_mono_agent-0.1.0.tar.gz", hash = "sha256:f79585fe7335a5388fca4d670621d4f79feaff9f7e5446d7172c9df318404b5f", size = 14226 }
+sdist = { url = "https://files.pythonhosted.org/packages/21/f6/57fe18698ad00a5ea505a0f38331fdd4c732645b8e767b7bc08e0cea7647/pi_mono_agent-0.1.1.tar.gz", hash = "sha256:1cee52b7c2fd68756518cb076064dcaca025f335239b99e2f6889277c25aaf4c", size = 14219 }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/82/84d8bd58dd5e33f9de0d0c6d38cd663b559f66831641e20820994a6e5d08/pi_mono_agent-0.1.0-py3-none-any.whl", hash = "sha256:69b0f0dabb4b3b14a1f174546c443cb6b045f9c9a4c7d75cde5c04a4418a8a74", size = 13492 },
+    { url = "https://files.pythonhosted.org/packages/5c/a7/249ec64bf6f1a7386e4a539c2bc32448091a0538ae7a2ef5c1c60bcd1ca7/pi_mono_agent-0.1.1-py3-none-any.whl", hash = "sha256:67e909a7acb252413e9621208b7021f3d3318846297612f1b07bdb44730e12cf", size = 13479 },
 ]
 
 [[package]]
 name = "pi-mono-ai"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1c/4f/c33f57adb0ec1f62dcfe3c51b98af498c67044b0fb732f24ba9419259301/pi_mono_ai-0.1.0.tar.gz", hash = "sha256:2b47f7e428b42b3e8e415cf0a9e51c6ae0ca0692cd8a0b3b249eaa54cffbf71f", size = 28052 }
+sdist = { url = "https://files.pythonhosted.org/packages/06/b1/95a126a7522bd3bec2b7cd27af28af04471c32ea092a18f94e690a148ede/pi_mono_ai-0.1.1.tar.gz", hash = "sha256:1ff3d8b82e20feccec5b08b3cd507d39b7e22b0f94c86c4ae2297fe1df524b21", size = 28168 }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/27/120b28f85f04b484c887b749eaa0d98c55faef6613ab00b8c4ee4fcde95c/pi_mono_ai-0.1.0-py3-none-any.whl", hash = "sha256:6a459ede957a10044ff48d64e613f9b210b16a95e736a174f737aebfe8771eba", size = 46308 },
+    { url = "https://files.pythonhosted.org/packages/12/26/524f274d15974afc650aad321f19b52d9f60c68c58e772658cd1f51dd1b3/pi_mono_ai-0.1.1-py3-none-any.whl", hash = "sha256:c8dee74aa378a4cc1a93351c51ab7d1bc904a92302a3e4e97defacbb70b10555", size = 46397 },
 ]
 
 [[package]]
 name = "pi-mono-coding"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pi-mono-agent" },
     { name = "pi-mono-ai" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/61/d8/b8bd86cec0887a5a4649f2529c41bc717e019a3a1ffa423d2dd558a11280/pi_mono_coding-0.1.0.tar.gz", hash = "sha256:4e5522b1fe84fd7f10f9856f6fe6fae3dfa79fca8b69d8830fe4ff8a4b5dcfbd", size = 84109 }
+sdist = { url = "https://files.pythonhosted.org/packages/c4/71/4c778ae617c7233324727aef02c4e2b2773ec3f6bd0585d7c0d09ba7880d/pi_mono_coding-0.1.1.tar.gz", hash = "sha256:e2ab2e1d5772552655a84b37ef5dc0d713ac310b068894a40705270d5ee3304b", size = 84107 }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c4/ca/3082f28453e3d3e84e6af30d21be4617dab2eebaaac2fb04ba3895b57634/pi_mono_coding-0.1.0-py3-none-any.whl", hash = "sha256:e1ccf57d44d09031ddeb9a5356267b292bd753e2bf70f3da18e6b432a38913c1", size = 34002 },
+    { url = "https://files.pythonhosted.org/packages/ac/8b/41835bd79b52363610106e05f7a3b4ebd46d097bc52f28d3e89c7e119077/pi_mono_coding-0.1.1-py3-none-any.whl", hash = "sha256:1a9bd2e84960dff788be3b777da347dc7d599fb6cfc960f1b0530e512f501465", size = 34001 },
 ]
 
 [[package]]
 name = "pi-mono-tui"
-version = "0.1.0"
+version = "0.1.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "blessed" },
     { name = "rich" },
     { name = "wcwidth" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d7/b2/443cda19b2f9addb459248ab12c24c9b5df0b1053f6c92363f7039d36541/pi_mono_tui-0.1.0.tar.gz", hash = "sha256:836d5b8a59379e09bb9fc6e36fa4161c66fc9940adfa378fda89581abf54d543", size = 36912 }
+sdist = { url = "https://files.pythonhosted.org/packages/bc/01/faec0cb90513820d3cfb28f956adaa344654afe8c9e0ab86f76d593e5167/pi_mono_tui-0.1.2.tar.gz", hash = "sha256:7b3ac9273ea21785659adbeed217932bd055e3b982147be5c54004503f5c0b3d", size = 43607 }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dd/a6/71d0523c61ecb440adf03665b6546d143bfad3a03d3a4f970300b7db6c5f/pi_mono_tui-0.1.0-py3-none-any.whl", hash = "sha256:0e78f015a53972cb3973056531dbe8a9419598bba8a67bc3bc0a75a30813792e", size = 32674 },
+    { url = "https://files.pythonhosted.org/packages/5b/67/714a31b04684af690dd931c4d31c82a89e43fe20938ef1e8210f82fda640/pi_mono_tui-0.1.2-py3-none-any.whl", hash = "sha256:2b2052954fb62c1ed26f946c312b2192640bcf08b2938ec6972bf85985b63999", size = 33034 },
 ]
 
 [[package]]

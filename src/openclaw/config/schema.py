@@ -25,8 +25,10 @@ class AgentsConfig(BaseModel):
     """Agent configuration."""
 
     default_model: str = Field(default="claude-3-sonnet-20240229", description="Default LLM model")
+    provider: str = Field(default="openai", description="Model provider: openai, zhipu, anthropic")
     max_tokens: int = Field(default=4096, ge=1, description="Maximum tokens per response")
     temperature: float = Field(default=0.7, ge=0.0, le=2.0, description="Response temperature")
+    api_key_env: str = Field(default="OPENAI_API_KEY", description="Environment variable name for API key")
 
 
 class ChannelsConfig(BaseModel):

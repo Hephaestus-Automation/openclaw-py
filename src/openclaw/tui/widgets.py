@@ -197,6 +197,14 @@ class ChatInputWidget(Component):
             on_escape=self._handle_escape,
         )
 
+    @property
+    def focused(self) -> bool:
+        return self._input.focused
+
+    @focused.setter
+    def focused(self, value: bool) -> None:
+        self._input.focused = value
+
     def _handle_submit(self, text: str) -> None:
         """Handle input submission.
 

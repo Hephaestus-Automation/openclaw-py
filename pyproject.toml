@@ -3,10 +3,10 @@ name = "openclaw"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "pi-mono-ai>=0.1.0",
-    "pi-mono-agent>=0.1.0",
-    "pi-mono-tui>=0.1.0",
-    "pi-mono-coding>=0.1.0",
+    "pi-mono-ai>=0.1.1",
+    "pi-mono-agent>=0.1.1",
+    "pi-mono-tui>=0.1.2",
+    "pi-mono-coding>=0.1.1",
     "pydantic>=2.0",
     "pydantic-settings>=2.0",
     "pyyaml>=6.0",
@@ -39,3 +39,4 @@ strict = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+env_files = [".env"]
